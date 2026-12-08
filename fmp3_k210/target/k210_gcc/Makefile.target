@@ -1,0 +1,58 @@
+#
+#    Makefile のターゲット依存部（K210 / Maixduino 用）
+#
+
+#
+#  システム名，チップ名，コア名，開発環境名の定義
+#
+SYS = k210
+CHIP = k210
+CORE = riscv
+TOOL = gcc
+
+#
+#  コンパイルオプション
+#
+INCLUDES := $(INCLUDES) -I$(TARGETDIR)
+DRIVERS_DIR = $(TARGETDIR)/drivers
+INCLUDES := $(INCLUDES) -I$(DRIVERS_DIR)
+INCLUDES := $(INCLUDES) -I$(DRIVERS_DIR)/helix_aac
+COPTS := $(COPTS) -fno-tree-loop-distribute-patterns
+LDFLAGS := $(LDFLAGS)
+CDEFS := $(CDEFS) -DTOPPERS_OMIT_DATA_INIT -DTOPPERS_K210_AMP
+OBJ_LDFLAGS := $(OBJ_LDFLAGS) -Wl,--gc-sections
+OBJ_LDFLAGS := $(OBJ_LDFLAGS) -Wl,--undefined=_kernel_mpfinib_table
+
+#
+#  ベアメタル（C ライブラリ非リンク）: sample/Makefile が SRCLANG=c で
+#  付加する -lc を無効化する．
+#
+LIBS :=
+
+#
+#  リンカスクリプト
+#
+LDSCRIPT = $(TARGETDIR)/k210.ld
+
+#
+#  カーネルに関する定義
+#
+KERNEL_DIRS := $(KERNEL_DIRS) $(TARGETDIR)
+KERNEL_COBJS := $(KERNEL_COBJS) target_kernel_impl.o
+
+#
+#  システムサービスに関する定義
+#
+SYSSVC_DIRS := $(SYSSVC_DIRS) $(TARGETDIR) $(DRIVERS_DIR) $(DRIVERS_DIR)/helix_aac
+SYSSVC_COBJS := $(SYSSVC_COBJS) k210_gpio.o k210_spi.o k210_lcd.o k210_sd.o \
+                k210_i2c.o k210_bme280.o k210_rtc.o k210_wdt.o k210_pwm.o \
+                k210_amp.o k210_i2s.o k210_esp32.o k210_mp3.o k210_webradio.o \
+                k210_aac.o k210_listenradio.o \
+                aacdec.o aactabs.o bitstream.o buffers.o dct4.o decelmnt.o \
+                dequant.o fft.o filefmt.o huffmanaac.o hufftabs.o imdct.o \
+                noiseless.o pns.o stproc.o tns.o trigtabs.o
+
+#
+#  チップ依存部
+#
+include $(SRCDIR)/arch/$(CORE)_$(TOOL)/$(CHIP)/Makefile.chip

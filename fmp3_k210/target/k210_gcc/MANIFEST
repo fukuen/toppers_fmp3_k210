@@ -1,0 +1,28 @@
+PACKAGE fmp3_target_k210_gcc
+VERSION 1.0.0
+
+E_PACKAGE
+Makefile.target
+MANIFEST
+k210_kit.h
+k210.ld
+target_asm.inc
+target_cfg1_out.h
+target_check.trb
+target_class.trb
+target_ipi.h
+target_kernel.cfg
+target_kernel.h
+target_kernel.trb
+target_kernel_impl.c
+target_kernel_impl.h
+target_rename.def
+target_rename.h
+target_serial.cfg
+target_serial.h
+target_sil.h
+target_stddef.h
+target_syssvc.h
+target_test.h
+target_timer.h
+target_unrename.h

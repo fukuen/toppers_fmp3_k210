@@ -1,0 +1,11 @@
+/*
+ * Copy this file to k210_wifi_config.h and fill in your access point.
+ * k210_wifi_config.h is ignored by git and must not be committed.
+ */
+#ifndef K210_WIFI_CONFIG_H
+#define K210_WIFI_CONFIG_H
+
+#define K210_WIFI_SSID  "YOUR_SSID"
+#define K210_WIFI_PASS  "YOUR_PASSWORD"
+
+#endif /* K210_WIFI_CONFIG_H */

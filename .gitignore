@@ -1,0 +1,43 @@
+# Build outputs
+*.o
+*.d
+*.a
+*.bin
+*.elf
+*.srec
+*.map
+*.hex
+*.img
+*.pyc
+__pycache__/
+
+fmp3_k210/build_k210/objs/
+fmp3_k210/build_k210/fmp
+fmp3_k210/build_k210/fmp.bin
+fmp3_k210/build_k210/fmp.srec
+fmp3_k210/build_k210/fmp.syms
+fmp3_k210/build_k210/libkernel.a
+fmp3_k210/build_k210/cfg1_out
+fmp3_k210/build_k210/cfg1_out.db
+fmp3_k210/build_k210/cfg1_out.srec
+fmp3_k210/build_k210/cfg1_out.syms
+fmp3_k210/build_k210/cfg1_out.c
+fmp3_k210/build_k210/cfg1_out.timestamp
+fmp3_k210/build_k210/cfg2_out.db
+fmp3_k210/build_k210/kernel_cfg.c
+fmp3_k210/build_k210/kernel_cfg.h
+fmp3_k210/build_k210/kernel_cfg.timestamp
+fmp3_k210/build_k210/check.timestamp
+fmp3_k210/build_k210/offset.h
+fmp3_k210/build_k210/offset.timestamp
+fmp3_k210/build_k210/*.log
+
+# Local WiFi credentials
+fmp3_k210/target/k210_gcc/drivers/k210_wifi_config.h
+
+# Generated certificate partition image
+tools/certs/certs_min.bin
+
+# Scratch
+work/
+refs/

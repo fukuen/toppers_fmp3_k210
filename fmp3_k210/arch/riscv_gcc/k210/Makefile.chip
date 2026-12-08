@@ -1,0 +1,47 @@
+#
+#    Makefile のチップ依存部（K210 用）
+#
+
+#
+#  GNU開発環境のターゲットアーキテクチャの定義
+#
+GCC_TARGET = riscv64-unknown-elf
+
+#
+#  チップ依存部ディレクトリ名の定義
+#
+CHIPDIR = $(SRCDIR)/arch/$(CORE)_$(TOOL)/$(CHIP)
+
+#
+#  コンパイルオプション
+#
+#  K210 は RV64GC．ベアメタルなので C ライブラリはリンクしない
+#  （Phase 0 と同じ -nostdlib 構成）．
+#
+INCLUDES := $(INCLUDES) -I$(CHIPDIR)
+COPTS := $(COPTS) -march=rv64imafdc_zicsr_zifencei -mabi=lp64d \
+         -mcmodel=medany -msmall-data-limit=0 -mstrict-align \
+         -mno-save-restore -fsigned-char \
+         -ffunction-sections -fdata-sections
+LDFLAGS := $(LDFLAGS) -nostdlib
+CDEFS := $(CDEFS)
+
+#
+#  カーネルに関する定義
+#
+KERNEL_DIRS := $(KERNEL_DIRS) $(CHIPDIR)
+KERNEL_COBJS := $(KERNEL_COBJS) chip_kernel_impl.o plic_kernel_impl.o msi_ipi.o
+ifndef OMIT_MTIMER
+KERNEL_COBJS := $(KERNEL_COBJS) mtimer.o
+endif
+KERNEL_ASMOBJS := $(KERNEL_ASMOBJS) chip_support.o
+
+#
+#  システムサービスに関する定義
+#
+SYSSVC_DIRS := $(SYSSVC_DIRS) $(CHIPDIR)
+
+#
+#  コア依存部
+#
+include $(SRCDIR)/arch/$(CORE)_$(TOOL)/common/Makefile.core
